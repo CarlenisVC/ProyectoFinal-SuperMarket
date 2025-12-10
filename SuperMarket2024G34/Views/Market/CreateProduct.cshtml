@@ -1,0 +1,51 @@
+﻿@model Application.Viewmodels.CreateProductViewModel
+@{
+    ViewData["Title"] = "New product";
+}
+
+<div class="row">
+    <div class="col-4 offset-4">
+        <div class="card">
+            <div class="card-header text-black fw-bold" style="background-color: #FF9EBB;">
+                <strong>Create product</strong>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-controller="Market" asp-action="CreateProduct">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Name:</label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Description:</label>
+                        <input asp-for="Description" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Price" class="form-label">Price:</label>
+                        <input asp-for="Price" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ProductType" class="form-label">Product type:</label>
+                        <select class="form-select" asp-for="ProductType">
+                            <option value="1">Fruits</option>
+                            <option value="2">Vegetables</option>
+                            <option value="3">Dairy products</option>
+                        </select>
+
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn me-2"
+                                style="background-color: #FF9EBB; color: black; border: 1px solid #ff6f9e;">
+                            Save Changes
+                        </button>
+
+                        <a asp-controller="Market" asp-action="Index"
+                           class="btn"
+                           style="background-color: #FF9EBB; color: black; border: 1px solid #ff6f9e;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
